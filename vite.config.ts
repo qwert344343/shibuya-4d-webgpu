@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
+import { packScene } from './scripts/packScene';
 
 export default defineConfig({
   // Serve the same build at a domain root or in a GitHub Pages project directory.
   base: './',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), packScene()],
   server: {
     port: 5173,
     host: true,

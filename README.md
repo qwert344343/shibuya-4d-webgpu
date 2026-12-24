@@ -2,7 +2,7 @@
 
 **[在线体验 Shibuya-4D →](https://qwert344343.github.io/shibuya-4d-webgpu/)** · 无需安装，建议使用开启硬件加速、支持 WebGPU 的桌面浏览器。
 
-首次打开会加载约 122 MiB 的场景数据。加载完成后，点击顶部 **演示剧本** 即可观看五幕演示，按 `Esc` 可随时切换到手动操作。
+首次在线体验约需下载 **18.5 MiB** 的场景数据。浏览器无损还原完整网格和建筑模型，保留 4096 × 4096 正射影像。加载完成后，点击顶部 **演示剧本** 即可观看五幕演示，按 `Esc` 可随时切换到手动操作。
 
 **在浏览器里模拟东京涩谷的暴雨积水与街区风场。** 沿道玄坂画一道防洪墙，重放同一场雨，再拖动卷帘，看看八公口附近的水深有没有变化，积水又流向了哪里。
 
@@ -49,6 +49,8 @@ npm run preview -- --host 127.0.0.1
 ### GitHub Pages 部署
 
 本仓库通过 [Pages 工作流](.github/workflows/pages.yml) 构建并发布 `dist/`。推送应用或数据到 `main` 后会自动更新。仅修改 README、技术说明或 `docs/` 下的文档时跳过部署。
+
+`npm run build` 会自动生成并校验[无损压缩包](TECHNICAL_SPEC.md#在线加载)。开发服务器直接读取原文件。线上若浏览器不支持解压或某个文件校验失败，会改用对应的原文件，下载量会增加。
 
 在自己的仓库中部署时，进入 **Settings → Pages**，将 **Source** 设为 **GitHub Actions**，然后在 **Actions → Deploy to GitHub Pages** 中选择 `main` 并运行工作流。
 
@@ -106,7 +108,7 @@ flowchart LR
 | [src/shaders/](src/shaders/) | WGSL 计算和渲染着色器 |
 | [src/components/](src/components/) | React 控制面板、卷帘和剖面图 |
 | [public/data/shibuya/](public/data/shibuya/) | 可直接运行的离线数据与 [清单](public/data/shibuya/manifest.json) |
-| [scripts/](scripts/) | Python 数据提取、转换与校验 |
+| [scripts/](scripts/) | Python 数据提取、转换与校验，以及生产构建时的[场景压缩](scripts/packScene.ts) |
 
 前端改动可用 `npm run typecheck` 和 `npm run build` 检查。只有校验或重建数据才需要 Python。
 

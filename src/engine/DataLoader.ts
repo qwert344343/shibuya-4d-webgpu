@@ -16,6 +16,10 @@ import {
   type ShibuyaManifest,
   type ShibuyaPoi,
 } from '../types/sim';
+import type { PackedAsset } from './scenePack';
+import SceneDecoder from './sceneDecoder.worker?worker&inline';
+
+declare const __SCENE_PACKS__: Partial<Record<string, PackedAsset>>;
 
 export interface LoadProgress {
   stage: string;
@@ -62,7 +66,37 @@ export interface GpuShibuyaAssets {
 
 const BASE_PATH = `${import.meta.env.BASE_URL}data/shibuya`;
 
-async function fetchArrayBuffer(url: string): Promise<ArrayBuffer> {
+async function fetchPacked(name: string, pack: PackedAsset): Promise<ArrayBuffer> {
+  const res = await fetch(`${BASE_PATH}/${pack.file}`);
+  if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
+  const stream = res.body.pipeThrough(new DecompressionStream('gzip'));
+  const filtered = await new Response(stream).arrayBuffer();
+  const worker = new SceneDecoder();
+  try {
+    return await new Promise<ArrayBuffer>((resolve, reject) => {
+      worker.onerror = event => reject(new Error(event.message));
+      worker.onmessageerror = () => reject(new Error('Invalid scene decoder message'));
+      worker.onmessage = ({ data }) => {
+        if (data instanceof ArrayBuffer) resolve(data);
+        else reject(new Error(String(data)));
+      };
+      worker.postMessage({ name, pack, filtered }, [filtered]);
+    });
+  } finally {
+    worker.terminate();
+  }
+}
+
+async function fetchArrayBuffer(name: string): Promise<ArrayBuffer> {
+  const pack = __SCENE_PACKS__[name];
+  if (pack && typeof DecompressionStream !== 'undefined' && crypto.subtle) {
+    try {
+      return await fetchPacked(name, pack);
+    } catch (error) {
+      console.warn(`Cannot unpack ${name}, trying original file`, error);
+    }
+  }
+  const url = `${BASE_PATH}/${name}`;
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
@@ -78,11 +112,9 @@ async function fetchJson<T>(url: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function fetchOptionalArrayBuffer(url: string): Promise<ArrayBuffer | null> {
+async function fetchOptionalArrayBuffer(name: string): Promise<ArrayBuffer | null> {
   try {
-    const res = await fetch(url);
-    if (!res.ok) return null;
-    return res.arrayBuffer();
+    return await fetchArrayBuffer(name);
   } catch {
     return null;
   }
@@ -299,14 +331,14 @@ export async function loadAndUploadShibuyaAssets(
     hazardTruthBuf,
   ] = await Promise.all([
     track(fetchJson<ShibuyaManifest>(`${BASE_PATH}/manifest.json`), 'manifest.json'),
-    track(fetchArrayBuffer(`${BASE_PATH}/dem.f32`), 'dem.f32'),
-    track(fetchArrayBuffer(`${BASE_PATH}/bldg_mask.rg32f`), 'bldg_mask.rg32f'),
-    track(fetchArrayBuffer(`${BASE_PATH}/surface_params.rgba8`), 'surface_params.rgba8'),
-    track(fetchArrayBuffer(`${BASE_PATH}/buildings.bin`), 'buildings.bin'),
+    track(fetchArrayBuffer('dem.f32'), 'dem.f32'),
+    track(fetchArrayBuffer('bldg_mask.rg32f'), 'bldg_mask.rg32f'),
+    track(fetchArrayBuffer('surface_params.rgba8'), 'surface_params.rgba8'),
+    track(fetchArrayBuffer('buildings.bin'), 'buildings.bin'),
     track(fetchJson<BuildingMeta[]>(`${BASE_PATH}/bldg_meta.json`), 'bldg_meta.json'),
     track(fetchJson<ShibuyaPoi[]>(`${BASE_PATH}/pois.json`), 'pois.json'),
     track(fetchOrthoBitmap(`${BASE_PATH}/ortho.webp`), 'ortho.webp'),
-    track(fetchOptionalArrayBuffer(`${BASE_PATH}/hazard_truth.f32`), 'hazard_truth.f32'),
+    track(fetchOptionalArrayBuffer('hazard_truth.f32'), 'hazard_truth.f32'),
   ]);
 
   // Parameterized contract byte-length checks (Chapter 2.1 — supports 1024^2 and 2048^2)
