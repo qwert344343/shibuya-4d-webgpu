@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Serve the same build at a domain root or in a GitHub Pages project directory.
+  base: './',
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,

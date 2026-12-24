@@ -60,7 +60,7 @@ export interface GpuShibuyaAssets {
   destroy: () => void;
 }
 
-const BASE_PATH = '/data/shibuya';
+const BASE_PATH = `${import.meta.env.BASE_URL}data/shibuya`;
 
 async function fetchArrayBuffer(url: string): Promise<ArrayBuffer> {
   const res = await fetch(url);
