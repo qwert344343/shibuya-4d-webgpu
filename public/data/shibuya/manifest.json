@@ -1,0 +1,27 @@
+{
+  "gridSize": 2048,
+  "worldSize": 2048,
+  "cellSize": 1.0,
+  "minElev": 5.31,
+  "maxElev": 39.254,
+  "buildingCount": 7999,
+  "originLatLon": [
+    35.658034,
+    139.701636
+  ],
+  "dataSource": "real",
+  "epsg": "EPSG:6677",
+  "generatedAt": "2026-12-17T04:19:36.635785+00:00",
+  "sources": {
+    "dem": "GSI dem5a_png (z=15, bicubic 2048x2048 @ 1.0m/px, fallback dem5b/dem)",
+    "ortho": "GSI seamlessphoto (z=17, 4096x4096, 0.50m/px)",
+    "surface": "OSM Overpass (cached) (2048x2048, roads=1690, parks=116, rivers=22)",
+    "buildings": "Project PLATEAU 13113 Shibuya LoD2 3D Tiles (149 tiles)",
+    "hazardTruth": "Project PLATEAU 13113 Shibuya 2025 fld/inland 3D Tiles (Jonan Basin L2 + Shibuya River L1/L2, 38 tiles, 66,031 tris)"
+  },
+  "hasOrtho": true,
+  "vertexCount": 1003373,
+  "indexCount": 1766739,
+  "orthoSize": 4096,
+  "hasHazardTruth": true
+}

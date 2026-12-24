@@ -1,0 +1,49 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+.vite-temp/
+*.tsbuildinfo
+coverage/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+.npmrc
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python environments, bytecode and download caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/scripts/.cache/
+
+# Editor files, logs and OS metadata
+.vscode/
+.idea/
+.history/
+*.log
+*.log.*
+*.swp
+*.bak
+*.tmp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Root only, public/data/shibuya/ stays tracked
+/shibuya/

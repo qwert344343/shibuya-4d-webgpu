@@ -1,0 +1,210 @@
+[
+  {
+    "id": "poi_hachiko",
+    "name": "涩谷站·八公口十字路口",
+    "category": "station",
+    "x": -97.3,
+    "z": -160.77,
+    "elev": 15.18
+  },
+  {
+    "id": "poi_shibuya_sta",
+    "name": "JR 涩谷站（谷底枢纽）",
+    "category": "station",
+    "x": 0.0,
+    "z": -0.0,
+    "elev": 14.88
+  },
+  {
+    "id": "poi_dogenzaka",
+    "name": "道玄坂（西坡汇流主道）",
+    "category": "landmark",
+    "x": -439.56,
+    "z": -78.92,
+    "elev": 26.72
+  },
+  {
+    "id": "poi_shibuya_river",
+    "name": "涩谷川（稻荷桥暗渠出口）",
+    "category": "landmark",
+    "x": 134.11,
+    "z": 190.33,
+    "elev": 17.87
+  },
+  {
+    "id": "poi_miyashita",
+    "name": "宫下公园 MIYASHITA PARK",
+    "category": "landmark",
+    "x": 31.74,
+    "z": -442.17,
+    "elev": 15.96
+  },
+  {
+    "id": "poi_hikarie",
+    "name": "Shibuya Hikarie",
+    "category": "landmark",
+    "x": 166.2,
+    "z": -109.17,
+    "elev": 17.48
+  },
+  {
+    "id": "poi_scramble_sq",
+    "name": "Shibuya Scramble Square",
+    "category": "landmark",
+    "x": 55.65,
+    "z": -46.08,
+    "elev": 14.88
+  },
+  {
+    "id": "poi_stream",
+    "name": "Shibuya Stream",
+    "category": "landmark",
+    "x": 103.45,
+    "z": 98.21,
+    "elev": 14.87
+  },
+  {
+    "id": "poi_cerulean",
+    "name": "Cerulean Tower（樱丘高地）",
+    "category": "landmark",
+    "x": -195.47,
+    "z": 193.22,
+    "elev": 27.02
+  },
+  {
+    "id": "poi_shinsen_sta",
+    "name": "京王井之头线 神泉站",
+    "category": "station",
+    "x": -724.11,
+    "z": 89.31,
+    "elev": 26.86
+  },
+  {
+    "id": "poi_redcross_hosp",
+    "name": "日本红十字会医疗中心",
+    "category": "hospital",
+    "x": 910.73,
+    "z": 398.79,
+    "elev": 29.85
+  },
+  {
+    "id": "poi_aoyama_hosp",
+    "name": "东京都立广尾/青山诊所区",
+    "category": "hospital",
+    "x": 476.99,
+    "z": -289.6,
+    "elev": 33.27
+  },
+  {
+    "id": "poi_shibuya_substation",
+    "name": "东京电力 涩谷地下变电所",
+    "category": "substation",
+    "x": -61.76,
+    "z": -264.79,
+    "elev": 16.38
+  },
+  {
+    "id": "poi_udagawa_substation",
+    "name": "宇田川町配电枢纽",
+    "category": "substation",
+    "x": -310.57,
+    "z": -390.49,
+    "elev": 20.41
+  },
+  {
+    "id": "poi_osm_1",
+    "name": "伊藤病院",
+    "category": "hospital",
+    "x": 816.87,
+    "z": -915.32,
+    "elev": 31.43
+  },
+  {
+    "id": "poi_osm_3",
+    "name": "明生会セントラル病院分院",
+    "category": "hospital",
+    "x": -991.14,
+    "z": 40.66,
+    "elev": 34.11
+  },
+  {
+    "id": "poi_osm_4",
+    "name": "北青山病院",
+    "category": "hospital",
+    "x": 762.77,
+    "z": -751.97,
+    "elev": 31.28
+  },
+  {
+    "id": "poi_osm_5",
+    "name": "湘南美容外科",
+    "category": "hospital",
+    "x": 38.25,
+    "z": -302.12,
+    "elev": 15.61
+  },
+  {
+    "id": "poi_osm_6",
+    "name": "衣笠眼科",
+    "category": "hospital",
+    "x": 35.39,
+    "z": -184.22,
+    "elev": 15.82
+  },
+  {
+    "id": "poi_osm_7",
+    "name": "渋谷",
+    "category": "station",
+    "x": -224.12,
+    "z": -56.07,
+    "elev": 17.2
+  },
+  {
+    "id": "poi_osm_9",
+    "name": "表参道",
+    "category": "station",
+    "x": 974.98,
+    "z": -797.07,
+    "elev": 33.58
+  },
+  {
+    "id": "poi_osm_10",
+    "name": "渋谷",
+    "category": "station",
+    "x": 73.36,
+    "z": -106.96,
+    "elev": 16.84
+  },
+  {
+    "id": "poi_osm_11",
+    "name": "渋谷",
+    "category": "station",
+    "x": 109.31,
+    "z": -46.02,
+    "elev": 15.83
+  },
+  {
+    "id": "poi_osm_12",
+    "name": "渋谷",
+    "category": "station",
+    "x": 30.64,
+    "z": -162.71,
+    "elev": 16.23
+  },
+  {
+    "id": "poi_osm_14",
+    "name": "アイシークリニック渋谷院",
+    "category": "hospital",
+    "x": 306.4,
+    "z": 194.74,
+    "elev": 14.17
+  },
+  {
+    "id": "poi_osm_15",
+    "name": "長岩医院",
+    "category": "hospital",
+    "x": -327.19,
+    "z": -72.76,
+    "elev": 20.11
+  }
+]

@@ -1,0 +1,19 @@
+# Normalize source files on every platform.
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# Preserve numerical grids, meshes and media byte-for-byte.
+*.bin binary
+*.f32 binary
+*.rg32f binary
+*.rgba8 binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+
+# Preserve the byte layout of exported JSON alongside the grids.
+public/data/**/*.json -text whitespace=cr-at-eol
+
+# Keep generated and reference data out of language statistics.
+public/data/** linguist-generated=true
