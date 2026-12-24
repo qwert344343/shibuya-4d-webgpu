@@ -1,5 +1,9 @@
 # Shibuya-4D WebGPU
 
+**[在线体验 Shibuya-4D →](https://qwert344343.github.io/shibuya-4d-webgpu/)** · 无需安装，建议使用开启硬件加速、支持 WebGPU 的桌面浏览器。
+
+首次打开会加载约 122 MiB 的场景数据。加载完成后，点击顶部 **演示剧本** 即可观看五幕演示，按 `Esc` 可随时切换到手动操作。
+
 **在浏览器里模拟东京涩谷的暴雨积水与街区风场。** 沿道玄坂画一道防洪墙，重放同一场雨，再拖动卷帘，看看八公口附近的水深有没有变化，积水又流向了哪里。
 
 [快速启动](#快速启动) · [动手试验](#动手试验) · [技术说明](TECHNICAL_SPEC.md) · [测试记录](docs/AUDIT_REPORT.md) · [数据来源](public/DATA_SOURCES.md) · [MIT 许可证](LICENSE)
@@ -22,7 +26,7 @@ npm ci
 npm run dev -- --host 127.0.0.1
 ```
 
-打开终端显示的本地地址，默认是 [http://127.0.0.1:5173](http://127.0.0.1:5173)。首次启动需读取完整场景。点击顶部 **演示剧本**，可在约 2 分 40 秒内预览地形光照、暴雨、改造对比、风场和参考图层。按 `Esc` 即可接管。返回终端按 `Ctrl+C` 停止服务。
+打开终端显示的本地地址，默认是 [http://127.0.0.1:5173](http://127.0.0.1:5173)。完整演示约 2 分 40 秒，依次展示地形光照、暴雨、改造对比、风场和参考图层。返回终端按 `Ctrl+C` 停止服务。
 
 <details>
 <summary>Windows 快捷启动与生产预览</summary>
@@ -38,9 +42,15 @@ npm run build
 npm run preview -- --host 127.0.0.1
 ```
 
-构建结果位于 `dist/`。当前数据加载器从 `/data/shibuya/` 读取文件，静态部署时应将 `dist/` 的内容放在站点根路径，并使用 HTTPS。直接双击 `index.html` 无法完成数据加载。
+构建结果位于 `dist/`。脚本、样式和场景数据使用相对路径，可将整个目录的内容部署到 HTTPS 站点的根目录或子目录。请保留目录结构，直接双击 `index.html` 无法完成数据加载。
 
 </details>
+
+### GitHub Pages 部署
+
+本仓库通过 [Pages 工作流](.github/workflows/pages.yml) 构建并发布 `dist/`。推送应用或数据到 `main` 后会自动更新。仅修改 README、技术说明或 `docs/` 下的文档时跳过部署。
+
+在自己的仓库中部署时，进入 **Settings → Pages**，将 **Source** 设为 **GitHub Actions**，然后在 **Actions → Deploy to GitHub Pages** 中选择 `main` 并运行工作流。
 
 ## 动手试验
 
@@ -138,7 +148,7 @@ python -B scripts/verify_dataset.py --grid 2048 --ortho 4096
 | 现象 | 排查方法 |
 | --- | --- |
 | 无法创建 WebGPU 设备 | 确认使用本地回环地址或 HTTPS，开启浏览器硬件加速，检查显卡驱动和浏览器的 WebGPU 支持。 |
-| 加载停在数据阶段 | 检查 `/data/shibuya/manifest.json` 能否访问，确认下载了完整仓库，并运行数据校验。 |
+| 加载停在数据阶段 | 线上可检查[演示站数据清单](https://qwert344343.github.io/shibuya-4d-webgpu/data/shibuya/manifest.json)是否可访问。本地请确认 `public/data/shibuya/` 文件齐全，并运行数据校验。 |
 | 帧率低或显存紧张 | 切到 `Balanced` 或 `Eco` 档，减少粒子数量，先分别运行水场和风场。 |
 | 端口被占用 | 使用 `npm run dev -- --host 127.0.0.1 --port 5174`，打开终端返回的地址。 |
 

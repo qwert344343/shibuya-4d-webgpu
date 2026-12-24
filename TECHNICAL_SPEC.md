@@ -38,7 +38,7 @@ index = iz * gridSize + ix
 
 ### 2.1 离线文件
 
-[DataLoader.ts](src/engine/DataLoader.ts) 从 `/data/shibuya/` 并行加载资源。[sim.ts](src/types/sim.ts) 定义了字段类型、常量与缓冲区大小。下表按随项目提供的 `2048 × 2048` 网格列出布局。
+[DataLoader.ts](src/engine/DataLoader.ts) 相对于 Vite 的 `BASE_URL` 从 `data/shibuya/` 并行加载资源。生产构建使用相对路径，支持 GitHub Pages 的项目子目录。[sim.ts](src/types/sim.ts) 定义了字段类型、常量与缓冲区大小。下表按随项目提供的 `2048 × 2048` 网格列出布局。
 
 | 文件 | 数据格式与含义 |
 | --- | --- |

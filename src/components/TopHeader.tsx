@@ -202,6 +202,20 @@ export function TopHeader({
             东京涩谷 4D 物理仿真沙盘 · 智能 GPU 档位适配
           </p>
         </div>
+        {/* Keep the demo accessible before the scrollable settings. */}
+        <button
+          type="button"
+          onClick={onToggleStoryMode}
+          title="一键启动 5 幕自动演示剧本（约 2.5 分钟，按 Esc 或拖拽随时接管）"
+          className={`flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold whitespace-nowrap transition-all ${
+            storyModeActive
+              ? 'border-amber-400/70 bg-amber-500/25 text-amber-100 shadow-[0_0_14px_rgba(251,191,36,0.35)]'
+              : 'border-cyan-400/45 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-100 shadow-[0_0_12px_rgba(34,211,238,0.2)] hover:border-cyan-300/75 hover:from-cyan-500/30 hover:to-emerald-500/30'
+          }`}
+        >
+          <Clapperboard className="h-3.5 w-3.5" />
+          <span>{storyModeActive ? '演示中' : '演示剧本'}</span>
+        </button>
       </div>
 
       {/* Physics Mode Switcher: SWE Flood / LBM Wind / Coupled Typhoon+Flood */}
@@ -393,21 +407,6 @@ export function TopHeader({
             <span>4K影像</span>
           </button>
         </div>
-
-        {/* Story Mode 5-Act Competition Demo Trigger */}
-        <button
-          type="button"
-          onClick={onToggleStoryMode}
-          title="一键启动 5 幕自动演示剧本（约 2.5 分钟，按 Esc 或拖拽随时接管）"
-          className={`flex cursor-pointer items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold whitespace-nowrap transition-all ${
-            storyModeActive
-              ? 'border-amber-400/70 bg-amber-500/25 text-amber-100 shadow-[0_0_14px_rgba(251,191,36,0.35)]'
-              : 'border-cyan-400/45 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-100 shadow-[0_0_12px_rgba(34,211,238,0.2)] hover:border-cyan-300/75 hover:from-cyan-500/30 hover:to-emerald-500/30'
-          }`}
-        >
-          <Clapperboard className="h-3.5 w-3.5" />
-          <span>{storyModeActive ? '演示中' : '演示剧本'}</span>
-        </button>
 
         {/* Live Telemetry & GPU Auto-Detection Chip */}
         <button
